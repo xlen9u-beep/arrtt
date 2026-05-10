@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معرض أثر الفني</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+ 
+:root{
+  --navy:#0f1c2e;
+  --navy2:#1b2b44;
+  --cream:#f4f6fb;
+  --accent:#7a8fb3;
+  --soft:#e6eaf3;
+}
+ 
+*{
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+ 
+body{
+  margin:0;
+  font-family:'Cairo', sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+}
+ 
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 50px;
+  background:white;
+  box-shadow:0 3px 15px rgba(0,0,0,.08);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+ 
+.logo img{
+  height:70px;
+  transition:.4s;
+}
+ 
+nav a{
+  margin:0 12px;
+  text-decoration:none;
+  color:var(--navy);
+  font-weight:600;
+}
+ 
+/* HERO */
+.hero{
+  min-height:50vh;
+  padding:80px 20px;
+  background:
+    linear-gradient(rgba(15,28,46,.85), rgba(15,28,46,.85)),
+    url("https://images.unsplash.com/photo-1513351793569-1b0e86f8b6df?auto=format&fit=crop&w=1600&q=80")
+    center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+}
+ 
+.hero-text{
+  max-width:600px;
+  margin:auto;
+  animation:fade 1.2s ease;
+}
+ 
+.hero h2{
+  font-size:38px;
+  margin:0 0 10px;
+  letter-spacing:.5px;
+}
+ 
+.hero p{
+  font-size:18px;
+  opacity:.9;
+  margin:0;
+}
+ 
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+ 
+/* CATEGORIES */
+.categories{
+  text-align:center;
+  padding:35px 10px;
+}
+ 
+.categories button{
+  margin:6px;
+  padding:12px 22px;
+  border:none;
+  background:var(--navy);
+  color:white;
+  border-radius:30px;
+  cursor:pointer;
+  font-family:'Cairo', sans-serif;
+  font-size:15px;
+  transition:.3s;
+}
+ 
+.categories button:hover{
+  background:var(--accent);
+}
+ 
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+  padding:50px;
+}
+ 
+.art{
+  background:white;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  transition:.4s;
+}
+ 
+.art:hover{
+  transform:translateY(-8px);
+}
+ 
+.art img{
+  width:100%;
+  height:400px;
+  object-fit:cover;
+}
+ 
+.info{
+  padding:18px;
+  text-align:center;
+}
+ 
+.info button{
+  background:var(--navy);
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:6px;
+  cursor:pointer;
+  font-family:'Cairo', sans-serif;
+  font-size:14px;
+  transition:.3s;
+}
+ 
+.info button:hover{
+  background:var(--accent);
+}
+ 
+/* ====== MODAL - الإصلاح الرئيسي ====== */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,.75);
+  z-index:9999;
+  /* flex لتوسيط المحتوى */
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+ 
+/* عند الفتح نضيف flex */
+.modal.open{
+  display:flex;
+}
+ 
+.modal-content{
+  background:white;
+  width:100%;
+  max-width:620px;
+  /* الإصلاح: ارتفاع قابل للتمرير */
+  max-height:85vh;
+  overflow-y:auto;
+  border-radius:16px;
+  padding:35px 40px 30px;
+  position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+  animation:modalIn .3s ease;
+}
+ 
+@keyframes modalIn{
+  from{opacity:0;transform:scale(.95) translateY(-10px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+ 
+/* زر الإغلاق */
+.close{
+  position:absolute;
+  top:15px;
+  left:18px;          /* يسار لأن dir=rtl */
+  font-size:26px;
+  cursor:pointer;
+  color:var(--navy);
+  line-height:1;
+  transition:.2s;
+  background:none;
+  border:none;
+  font-family:inherit;
+}
+ 
+.close:hover{
+  color:red;
+  transform:scale(1.2);
+}
+ 
+/* تنسيق محتوى الـ modal */
+.modal-title{
+  font-size:22px;
+  font-weight:800;
+  color:var(--navy);
+  margin:0 0 20px;
+  padding-bottom:12px;
+  border-bottom:2px solid var(--soft);
+}
+ 
+.modal-row{
+  display:flex;
+  gap:8px;
+  margin-bottom:8px;
+  font-size:15px;
+  line-height:1.7;
+}
+ 
+.modal-label{
+  font-weight:800;
+  color:var(--navy);
+  white-space:nowrap;
+}
+ 
+.modal-value{
+  color:#444;
+}
+ 
+.modal-section{
+  margin-top:18px;
+}
+ 
+.modal-section-title{
+  font-weight:800;
+  font-size:16px;
+  color:var(--navy2);
+  margin-bottom:6px;
+}
+ 
+.modal-section-text{
+  font-size:15px;
+  line-height:1.9;
+  color:#333;
+}
+ 
+/* scrollbar جميل */
+.modal-content::-webkit-scrollbar{
+  width:6px;
+}
+.modal-content::-webkit-scrollbar-track{
+  background:#f0f0f0;
+  border-radius:10px;
+}
+.modal-content::-webkit-scrollbar-thumb{
+  background:var(--accent);
+  border-radius:10px;
+}
+ 
+/* ABOUT */
+.about{
+  padding:70px 20px;
+  text-align:center;
+  background:var(--navy);
+  color:white;
+}
+ 
+footer{
+  background:var(--navy);
+  color:#cfd6e6;
+  text-align:center;
+  padding:18px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+ 
+</style>
+</head>
+ 
+<body>
+ 
+<header>
+  <div class="logo">
+    <img src="image/athar.png" alt="أثر">
+  </div>
+  <nav>
+    <a href="#">الرئيسية</a>
+    <a href="#gallery">اللوحات</a>
+    <a href="#about">عن المعرض</a>
+  </nav>
+</header>
+ 
+<section class="hero">
+  <div class="hero-text">
+    <h2>حيث تروي اللوحات حكاياتها…</h2>
+    <p>ويولد الأثر في قلب كل من يتأملها</p>
+  </div>
+</section>
+ 
+<section class="categories">
+  <button onclick="filterSelection('all')">الكل</button>
+  <button onclick="filterSelection('nature')">طبيعة</button>
+  <button onclick="filterSelection('human')">إنسانية</button>
+  <button onclick="filterSelection('historical')">تاريخية</button>
+</section>
+ 
+<section id="gallery" class="gallery">
+ 
+  <div class="art nature">
+    <img src="image/n.jpg" alt="ليلة النجوم">
+    <div class="info">
+      <h3>ليلة النجوم</h3>
+      <p>الفنان: Vincent van Gogh</p>
+      <button onclick="openModal('ليلة النجوم','فنسنت فان غوخ','1889','زيت على قماش','متحف الفن الحديث MoMA في نيويورك','سماء ليلية مضطربة مليئة بالدوامات والنجوم اللامعة فوق قرية هادئة، مع شجرة سرو داكنة ترتفع في المقدمة. المنظر مستند إلى المشهد من نافذة غرفة فان غوخ في سان ريمي، مع إضافة قرية متخيّلة.','اللوحة تعبر عن المشاعر الداخلية لفان غوخ؛ السماء تبدو حية ومتحركة وكأنها تعكس اضطراب الفنان وأمله في الوقت نفسه.')">قصة اللوحة</button>
+    </div>
+  </div>
+ 
+  <div class="art human">
+    <img src="image/son.jpg" alt="The Son of Man">
+    <div class="info">
+      <h3>The Son of Man</h3>
+      <p>الفنان: René Magritte</p>
+      <button onclick="openModal('The Son of Man','رينيه ماغريت','1964','زيت على قماش','مجموعة خاصة، أُعيرت أحياناً للمعارض','رجل يرتدي بدلة وقبعة يقف أمام جدار منخفض وخلفه البحر والسماء، لكن وجهه محجوب بتفاحة خضراء معلقة أمامه. تُعد من أشهر أعمال ماغريت وتُعتبر من صوره الذاتية الرمزية.','الفكرة الأساسية أن ما نراه لا يكشف الحقيقة كاملة. هناك دائمًا شيء ظاهر أمامنا لكنه يمنعنا من رؤية ما وراءه، لذلك تُفسر كرمز للهوية المخفية وللفجوة بين المظهر الخارجي والحقيقة الداخلية.')">قصة اللوحة</button>
+    </div>
+  </div>
+ 
+  <div class="art historical">
+    <img src="image/df.png" alt="Relativity">
+    <div class="info">
+      <h3>Relativity</h3>
+      <p>الفنان: M. C. Escher</p>
+      <button onclick="openModal('Relativity','م. س. إيشر','1953','طباعة حجرية Lithograph','مؤسسة M.C. Escher','مشهد معماري مليء بالسلالم، كل مجموعة من الأشخاص تتحرك وفق جاذبية مختلفة؛ ما يبدو سقفًا عند شخص هو أرض عند آخر. لا يوجد أعلى واحد ثابت في العمل.','اللوحة تجعل المشاهد يشعر بأن الواقع نفسه يتغير بحسب زاوية النظر. تُعد فكرة بصرية عن النسبية والإدراك؛ فليس كل الناس يعيشون العالم بالطريقة نفسها، والحقيقة قد تتبدل بتبدل الموقع والمنظور.')">قصة اللوحة</button>
+    </div>
+  </div>
+ 
+  <div class="art human">
+    <img src="image/m.jpg" alt="Nighthawks">
+    <div class="info">
+      <h3>Nighthawks</h3>
+      <p>الفنان: Edward Hopper</p>
+      <button onclick="openModal('Nighthawks','إدوارد هوبر','1942','زيت على قماش','معهد الفنون في شيكاغو','مطعم ليلي مضاء بقوة في شارع شبه خالٍ، يجلس فيه ثلاثة زبائن مع عامل خلف المنضدة. لا يظهر بينهم أي تواصل حقيقي، وكل شخص يبدو غارقًا في عزلته الخاصة.','تُعد من أشهر صور الوحدة في الحياة الحديثة. تُظهر كيف يمكن للإنسان أن يكون وسط الآخرين ومع ذلك يشعر بالانفصال نفسيًا. الإضاءة القوية والشارع الفارغ يعززان شعور الصمت والبرود العاطفي.')">قصة اللوحة</button>
+    </div>
+  </div>
+ 
+  <div class="art human">
+    <img src="image/z.avif" alt="Christina's World">
+    <div class="info">
+      <h3>Christina's World</h3>
+      <p>الفنان: Andrew Wyeth</p>
+      <button onclick="openModal('Christina\'s World','أندرو وايث','1948','تمبرا على لوح','متحف الفن الحديث MoMA في نيويورك','امرأة تُرى من الخلف في حقل جاف، تتجه بنظرها وجسدها نحو بيت بعيد أعلى التل. الشخصية هي كريستينا أولسون التي كانت تعاني إعاقة حركية وتتنقل بطريقة الزحف.','قوة اللوحة ليست في الحركة بل في المسافة؛ البيت يبدو قريبًا بصريًا لكنه بعيد جسديًا. تُفسَّر كرمز للإصرار والهشاشة والرغبة في الوصول رغم الألم.')">قصة اللوحة</button>
+    </div>
+  </div>
+ 
+  <div class="art nature">
+    <img src="image/g.jpg" alt="الموجة العظيمة">
+    <div class="info">
+      <h3>الموجة العظيمة قبالة كاناغاوا</h3>
+      <p>الفنان: Katsushika Hokusai</p>
+      <button onclick="openModal('الموجة العظيمة قبالة كاناغاوا','كاتسوشيكا هوكوساي','حوالي 1831','طباعة خشبية يابانية Ukiyo-e','المتحف البريطاني وغيره','موجة بحر ضخمة تكاد تبتلع قوارب الصيادين بينما يظهر جبل فوجي في الخلفية. شكل الموجة يشبه مخالب هائلة تنقض على القوارب الصغيرة.','ترمز إلى قوة الطبيعة أمام ضعف الإنسان. رغم أن القوارب تبدو صغيرة أمام الموجة الهائلة إلا أن الصيادين يستمرون، لذلك تُفهم كرمز للصمود والشجاعة أمام قوى الطبيعة.')">قصة اللوحة</button>
+    </div>
+  </div>
+ 
+  <div class="art historical">
+    <img src="image/a.jpg" alt="قسم الإخوة هوراتي">
+    <div class="info">
+      <h3>قسم الإخوة هوراتي</h3>
+      <p>الفنان: Jacques-Louis David</p>
+      <button onclick="openModal('قسم الإخوة هوراتي','جاك-لويس دافيد','1784','زيت على قماش','متحف اللوفر في باريس','ثلاثة إخوة يمدّون أذرعهم في قسم أمام والدهم الذي يرفع السيوف، بينما تظهر النساء في حالة حزن وانكسار. التكوين منظم جدًا والأجساد مستقيمة وحازمة.','تمثل قيم المدرسة الكلاسيكية الجديدة كالواجب والتضحية وتقديم مصلحة الوطن على المشاعر الشخصية. مثال على الفن الذي يستخدم قصص التاريخ لتأكيد القيم الأخلاقية.')">قصة اللوحة</button>
+    </div>
+  </div>
+ 
+  <div class="art historical">
+    <img src="image/th.jpg" alt="إصرار الذاكرة">
+    <div class="info">
+      <h3>إصرار الذاكرة</h3>
+      <p>الفنان: Salvador Dalí</p>
+      <button onclick="openModal('إصرار الذاكرة','سلفادور دالي','1931','زيت على قماش','متحف الفن الحديث MoMA في نيويورك','منظر صحراوي شبه فارغ تتدلّى فيه ساعات رخوة ذائبة فوق غصن وجسم غريب وطاولة. رغم صغر اللوحة إلا أنها مليئة بالتفاصيل الدقيقة والجو الحلمي.','الساعات الذائبة ترمز إلى أن الوقت ليس صلبًا كما نعتقد بل يتغير حسب شعور الإنسان. تُفسَّر كرمز للزمن النفسي والذاكرة والحلم وانهيار النظام المنطقي المعتاد.')">قصة اللوحة</button>
+    </div>
+  </div>
+ 
+  <div class="art nature">
+    <img src="image/rr.webp" alt="المتجول فوق بحر الضباب">
+    <div class="info">
+      <h3>المتجول فوق بحر الضباب</h3>
+      <p>الفنان: Caspar David Friedrich</p>
+      <button onclick="openModal('المتجول فوق بحر الضباب','كاسبر ديفيد فريدريش','1818','زيت على قماش','متحف كونستاله في هامبورغ، ألمانيا','رجل يقف على قمة صخرة عالية وينظر إلى منظر طبيعي واسع مليء بالجبال والضباب. لا نرى وجهه لأنه يقف وظهره للمشاهد، وكأننا ننظر من خلال عينيه.','تعبر عن التأمل العميق في الطبيعة ومعنى الحياة. يظهر الإنسان صغيرًا أمام المشهد الهائل، مما يرمز للرهبة أمام عظمة الطبيعة والبحث عن مكان الإنسان في العالم.')">قصة اللوحة</button>
+    </div>
+  </div>
+ 
+  <div class="art historical">
+    <img src="image/ss.jpg" alt="The Fighting Temeraire">
+    <div class="info">
+      <h3>The Fighting Temeraire</h3>
+      <p>الفنان: J. M. W. Turner</p>
+      <button onclick="openModal('The Fighting Temeraire','جوزيف مالورد ويليام تيرنر','1839','زيت على قماش','المعرض الوطني في لندن','سفينة حربية بريطانية قديمة تُسحب بواسطة قارب بخاري صغير عبر نهر التايمز عند غروب الشمس. تبدو السفينة مهيبة لكنها لم تعد تتحرك بقوتها.','ترمز إلى نهاية عصر السفن الشراعية وبداية عصر الآلات البخارية. السفينة القديمة تمثل الماضي المجيد، والقارب البخاري يمثل المستقبل ومرور الزمن.')">قصة اللوحة</button>
+    </div>
+  </div>
+ 
+  <div class="art human">
+    <img src="image/twoo.jpg" alt="American Gothic">
+    <div class="info">
+      <h3>American Gothic</h3>
+      <p>الفنان: Grant Wood</p>
+      <button onclick="openModal('American Gothic','غرانت وود','1930','زيت على قماش','معهد الفنون في شيكاغو','رجل وامرأة يقفان أمام منزل ريفي بسيط. يمسك الرجل أداة زراعية بينما تقف المرأة بجانبه بنظرة هادئة وجادة. أسلوب الرسم دقيق جدًا ويبرز تفاصيل الوجوه.','تعكس الحياة الريفية التقليدية في الولايات المتحدة. تمثل العمل الجاد والقيم المحافظة، وأصبحت رمزًا مشهورًا للثقافة الأمريكية التقليدية.')">قصة اللوحة</button>
+    </div>
+  </div>
+ 
+  <div class="art nature">
+    <img src="image/b.jpg" alt="Impression Sunrise">
+    <div class="info">
+      <h3>Impression, Sunrise</h3>
+      <p>الفنان: Claude Monet</p>
+      <button onclick="openModal('Impression, Sunrise','كلود مونيه','1872','زيت على قماش','متحف مارموتان مونيه في باريس','منظر لميناء عند شروق الشمس، قوارب صغيرة تطفو فوق الماء بهدوء، وينعكس ضوء الشمس البرتقالي على سطح البحر. الخلفية ضبابية تظهر فيها ملامح السفن.','تركز على تأثير الضوء واللحظة العابرة أكثر من التفاصيل الدقيقة. تُعد من أهم أعمال المدرسة الانطباعية التي تهتم بإظهار الانطباع البصري والمشاعر التي يخلقها الضوء.')">قصة اللوحة</button>
+    </div>
+  </div>
+ 
+</section>
+ 
+<!-- MODAL المُصلح -->
+<div id="modal" class="modal" onclick="handleOverlayClick(event)">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()" aria-label="إغلاق">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+ 
+<section id="about" class="about">
+  <h2>عن معرض أثر</h2>
+  <p>معرض فني يعرض لوحات تحمل رسائل إنسانية وثقافية بحيث تترك أثرًا في ذاكرة المشاهد.</p>
+</section>
+ 
+<footer>
+  © 2026 معرض أثر الفني — جميع الحقوق محفوظة
+</footer>
+ 
+<script>
+ 
+function openModal(title, artist, year, material, location, description, meaning) {
+  const body = document.getElementById('modalBody');
+ 
+  body.innerHTML = `
+    <div class="modal-title">${title}</div>
+ 
+    <div class="modal-row">
+      <span class="modal-label">الفنان:</span>
+      <span class="modal-value">${artist}</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">السنة:</span>
+      <span class="modal-value">${year}</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">الخامة:</span>
+      <span class="modal-value">${material}</span>
+    </div>
+    <div class="modal-row">
+      <span class="modal-label">المكان الحالي:</span>
+      <span class="modal-value">${location}</span>
+    </div>
+ 
+    <div class="modal-section">
+      <div class="modal-section-title">ماذا تظهر اللوحة؟</div>
+      <div class="modal-section-text">${description}</div>
+    </div>
+ 
+    <div class="modal-section">
+      <div class="modal-section-title">ما معناها؟</div>
+      <div class="modal-section-text">${meaning}</div>
+    </div>
+  `;
+ 
+  // إعادة التمرير للأعلى في كل مرة
+  document.querySelector('.modal-content').scrollTop = 0;
+ 
+  const modal = document.getElementById('modal');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden'; // منع تمرير الخلفية
+}
+ 
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+ 
+// إغلاق عند الضغط على الخلفية
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal')) {
+    closeModal();
+  }
+}
+ 
+// إغلاق بـ Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+ 
+function filterSelection(category) {
+  let items = document.getElementsByClassName('art');
+  for (let i = 0; i < items.length; i++) {
+    if (category === 'all' || items[i].classList.contains(category)) {
+      items[i].style.display = 'block';
+    } else {
+      items[i].style.display = 'none';
+    }
+  }
+}
+ 
+</script>
+ 
+</body>
+</html>
+ 
